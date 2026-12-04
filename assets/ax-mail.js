@@ -10,7 +10,7 @@
  const reset=()=>{token='';if(widget!==undefined)window.turnstile.reset(widget);setReady();};
  const loadTurnstile=()=>new Promise((resolve,reject)=>{
   const tag=document.createElement('script');tag.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';tag.async=true;
-  tag.onload=()=>window.turnstile?.ready(resolve);tag.onerror=reject;document.head.append(tag);
+  tag.onload=()=>typeof window.turnstile?.render==='function'?resolve():reject(new Error('Verification unavailable'));tag.onerror=reject;document.head.append(tag);
  });
  async function init(){
   try{
