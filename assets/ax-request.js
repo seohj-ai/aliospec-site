@@ -24,7 +24,14 @@ el('request-form').addEventListener('submit', ev => {
   ];
   prepared = 'Aliospec AI·AX 교육 및 컨설팅 요청서\r\n\r\n' + values.map(([k,v])=>k+': '+(v||'협의 필요')).join('\r\n');
   el('body').value=prepared;
-  el('mail').href='mailto:seohj@gachon.ac.kr?subject='+encodeURIComponent('[Aliospec] AI·AX 교육 및 컨설팅 요청')+'&body='+encodeURIComponent(prepared);
+  const subjectOnly='mailto:seohj@gachon.ac.kr?subject='+encodeURIComponent('[Aliospec] AI·AX 교육 및 컨설팅 요청');
+  const complete=subjectOnly+'&body='+encodeURIComponent(prepared);
+  const tooLong=complete.length>1800;
+  el('mail').href=tooLong?subjectOnly:complete;
+  el('mail-help').querySelector('span')?.remove();
+  const hint=document.createElement('span');
+  hint.textContent=tooLong?' · 내용이 길어 메일에 자동으로 들어가지 않습니다. 본문을 복사해 붙여넣으세요.':' · 메일 앱이 열리지 않으면 본문을 복사해 사용하시는 메일에서 보내세요.';
+  el('mail-help').append(hint);
   el('status').textContent='';
   el('preview').hidden=false;
   el('preview-title').focus();
