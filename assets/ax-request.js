@@ -3,8 +3,11 @@ const el = id => document.getElementById(id);
 const text = id => el(id).value.trim();
 const selected = id => el(id).selectedOptions[0].textContent.trim();
 const params = new URLSearchParams(location.search);
+const course=params.get('course') || params.get(';course');
+const matchingSector=new Map([['genai','기업'],['public','공공기관·지자체'],['agent','정부부처']]);
+const prefill={course,sector:params.get('sector') || matchingSector.get(course)};
 for (const id of ['sector','course']) {
-  const incoming=params.get(id);
+  const incoming=prefill[id];
   if (incoming && Array.from(el(id).options).some(o => o.value === incoming)) el(id).value=incoming;
 }
 let prepared = '';
